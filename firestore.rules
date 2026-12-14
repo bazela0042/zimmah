@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Rule for the top-level 'users' collection
+    match /users/{userId} {
+      // Allow a user to read and write to their own user document.
+      allow read, write: if request.auth.uid == userId;
+
+      // Rules for all subcollections under a user's document
+      match /{subcollection}/{docId} {
+        // Allow users to create, read, update, and delete documents in their own subcollections.
+        // 'read' covers 'get' and 'list'. 'write' covers 'create', 'update', 'delete'.
+        allow read, write: if request.auth.uid == userId;
+      }
+    }
+
+    // Explicitly allow list operations on all collections for admins.
+    // This is a placeholder for future admin functionality.
+    match /{document=**} {
+      allow read, list: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin';
+    }
+  }
+}
