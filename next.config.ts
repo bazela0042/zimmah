@@ -2,6 +2,14 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
+  serverExternalPackages: [
+    'genkit',
+    '@genkit-ai/core',
+    '@genkit-ai/google-genai',
+    '@genkit-ai/googleai',
+    'firebase-admin',
+    'jsonwebtoken',
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
